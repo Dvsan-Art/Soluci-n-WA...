@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solución Definitiva de Errores en WhatsApp - Guía Interactiva</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        wa: {
+                            50: '#eefbf4',
+                            100: '#d5f7e3',
+                            400: '#25d366',
+                            500: '#128c7e',
+                            600: '#075e54',
+                            800: '#0b141a',
+                            900: '#111b21',
+                            950: '#0c1317',
+                            accent: '#00a884',
+                            glow: '#00e676'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b141a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2c34;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00a884;
+        }
+        .glow-effect {
+            box-shadow: 0 0 25px -5px rgba(0, 168, 132, 0.25);
+        }
+        .glow-effect-strong {
+            box-shadow: 0 0 35px 0px rgba(0, 230, 118, 0.35);
+        }
+        .glass-card {
+            background: rgba(17, 27, 33, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-wa-950 text-slate-100 font-sans min-h-screen flex flex-col justify-between selection:bg-wa-accent selection:text-white">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 glass-card border-b border-slate-800/80 px-4 py-3 sm:px-8">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-wa-600 to-wa-400 flex items-center justify-center text-white shadow-lg shadow-wa-500/20">
+                    <i class="ph-bold ph-whatsapp-logo text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg text-white leading-tight">Solución Errores WhatsApp</h1>
+                    <p class="text-xs text-emerald-400 font-medium">Método de desbloqueo garantizado</p>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-2 bg-wa-900/80 px-3 py-1.5 rounded-full border border-slate-800 text-xs">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-slate-300">Versión mejorada (IP & Ticket Server)</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8 w-full flex-grow space-y-8">
+
+        <!-- Banner Titular -->
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-wa-900 via-wa-800 to-wa-900 p-6 sm:p-8 border border-slate-800 glow-effect">
+            <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-wa-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-wa-accent/10 text-wa-glow text-xs font-semibold tracking-wide uppercase border border-wa-accent/20">
+                    <i class="ph-bold ph-shield-check"></i> Guía Técnica Pro
+                </div>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+                    La versión mejorada del truco <span class="text-transparent bg-clip-text bg-gradient-to-r from-wa-400 to-emerald-200">(la que funciona siempre)</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+                    Resuelve el bloqueo de inicio de sesión o errores de envío de código limpiando tu estado en los servidores de WhatsApp y forzando la actualización de IP.
+                </p>
+            </div>
+        </div>
+
+        <!-- Barra de Progreso Principal -->
+        <div class="glass-card rounded-xl p-5 border border-slate-800/80 space-y-3">
+            <div class="flex justify-between items-center text-xs sm:text-sm">
+                <span class="text-slate-300 font-medium flex items-center gap-2">
+                    <i class="ph-bold ph-chart-line-up text-wa-400"></i> Progreso General
+                </span>
+                <span id="progress-text" class="font-bold text-wa-glow">0 de 7 completados (0%)</span>
+            </div>
+            <div class="w-full h-3 bg-wa-800 rounded-full overflow-hidden p-0.5 border border-slate-700/50">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-wa-500 to-wa-400 rounded-full transition-all duration-500 ease-out w-0"></div>
+            </div>
+            
+            <!-- Direct Step Navigation Pills -->
+            <div class="pt-2 flex flex-wrap gap-2 justify-between" id="step-pills-container">
+                <!-- Javascript insertion -->
+            </div>
+        </div>
+
+        <!-- Tarjeta de Paso Activo -->
+        <div id="step-card" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800 relative transition-all duration-300 min-h-[380px] flex flex-col justify-between">
+            
+            <!-- Top Step Header -->
+            <div>
+                <div class="flex items-center justify-between border-b border-slate-800/80 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span id="step-number-badge" class="w-10 h-10 rounded-xl bg-wa-accent/20 border border-wa-accent/40 text-wa-glow font-bold text-lg flex items-center justify-center">
+                            1
+                        </span>
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold block">Paso actual</span>
+                            <h3 id="step-title" class="text-xl sm:text-2xl font-bold text-white">Cargando paso...</h3>
+                        </div>
+                    </div>
+                    <label class="flex items-center gap-2 cursor-pointer bg-wa-800/60 hover:bg-wa-800 px-3 py-2 rounded-lg border border-slate-700/50 transition">
+                        <input type="checkbox" id="step-checkbox" class="w-5 h-5 accent-emerald-500 rounded cursor-pointer">
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium select-none">Marcar completado</span>
+                    </label>
+                </div>
+
+                <!-- Dynamic Step Content -->
+                <div id="step-content" class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                    <!-- Dynamic details injected by JS -->
+                </div>
+            </div>
+
+            <!-- Botones de Navegación del Paso -->
+            <div class="flex items-center justify-between gap-4 pt-8 border-t border-slate-800/80 mt-6">
+                <button id="btn-prev" onclick="changeStep(-1)" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-wa-900 border border-slate-700/80 hover:bg-slate-800 text-slate-300 font-medium transition disabled:opacity-40 disabled:cursor-not-allowed">
+                    <i class="ph-bold ph-arrow-left"></i> Anterior
+                </button>
+
+                <div class="text-xs text-slate-500 hidden sm:block">
+                    Usa las flechas o los botones para navegar
+                </div>
+
+                <button id="btn-next" onclick="changeStep(1)" class="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-wa-500 to-wa-accent hover:from-wa-600 hover:to-wa-500 text-white font-semibold transition shadow-md shadow-wa-500/20">
+                    Siguiente <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Secciones Explicativas Complementarias -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Card 1: ¿Por qué funciona este método? -->
+            <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4 hover:border-wa-accent/40 transition">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                        <i class="ph-bold ph-cpu text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-white">¿Por qué funciona este método?</h3>
+                </div>
+                <p class="text-xs text-slate-400">
+                    Enviar el correo de soporte no es solo una solicitud; desencadena procesos automatizados en los servidores:
+                </p>
+                <ul class="space-y-2.5 text-sm text-slate-300">
+                    <li class="flex items-start gap-2.5">
+                        <i class="ph-bold ph-check-circle text-emerald-400 mt-0.5 text-base shrink-0"></i>
+                        <span><strong class="text-white">Limpia</strong> tu estado interno de verificación.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="ph-bold ph-check-circle text-emerald-400 mt-0.5 text-base shrink-0"></i>
+                        <span><strong class="text-white">Resetea</strong> el contador de intentos fallidos.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="ph-bold ph-check-circle text-emerald-400 mt-0.5 text-base shrink-0"></i>
+                        <span><strong class="text-white">Actualiza</strong> tu sesión activa en el servidor central.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="ph-bold ph-check-circle text-emerald-400 mt-0.5 text-base shrink-0"></i>
+                        <span><strong class="text-white">Quita el "atasco"</strong> del número telefónico.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="ph-bold ph-check-circle text-emerald-400 mt-0.5 text-base shrink-0"></i>
+                        <span><strong class="text-white">Desbloquea</strong> los errores internos de la cuenta.</span>
+                    </li>
+                </ul>
+                <div class="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-300 text-xs leading-relaxed">
+                    <i class="ph-bold ph-warning text-sm mr-1"></i>
+                    <strong>Condición obligatoria:</strong> Solo surte efecto si cambias de red después de enviar el correo. De lo contrario, la IP seguirá bloqueada.
+                </div>
+            </div>
+
+            <!-- Card 2: Lo que el Reel no dice (clave en Cuba) -->
+            <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4 hover:border-amber-500/40 transition">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                    <div class="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                        <i class="ph-bold ph-wifi-high text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-white">Lo que el Reel no dice</h3>
+                        <span class="text-xs text-amber-400 font-semibold">Crucial para redes en Cuba / ETECSA</span>
+                    </div>
+                </div>
+                <div class="space-y-3 text-sm text-slate-300">
+                    <div class="p-3 bg-wa-900/90 rounded-xl border border-slate-800 space-y-1">
+                        <div class="font-semibold text-slate-200 flex items-center gap-1.5 text-xs text-amber-400">
+                            <i class="ph-bold ph-broadcast"></i> Saturación de IPs en WiFi ETECSA
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            En zonas WiFi ETECSA, la dirección IP pública suele estar filtrada o altamente saturada por cientos de peticiones simultáneas.
+                        </p>
+                    </div>
+                    
+                    <div class="p-3 bg-wa-900/90 rounded-xl border border-slate-800 space-y-1">
+                        <div class="font-semibold text-slate-200 flex items-center gap-1.5 text-xs text-amber-400">
+                            <i class="ph-bold ph-lock-key"></i> Bloqueos temporales de IP
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            WhatsApp detecta múltiples intentos fallidos desde una misma IP y la bloquea por seguridad, impidiendo que llegue el código.
+                        </p>
+                    </div>
+
+                    <div class="p-3 bg-wa-900/90 rounded-xl border border-slate-800 space-y-1">
+                        <div class="font-semibold text-slate-200 flex items-center gap-1.5 text-xs text-emerald-400">
+                            <i class="ph-bold ph-arrows-clockwise"></i> La clave del éxito
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            El correo solo <strong class="text-white">"despierta"</strong> al servidor. Tú debes <strong class="text-white">cambiar la red</strong> para que el servidor registre una nueva IP limpia y aplique el desbloqueo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-wa-accent text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-emerald-400/30">
+            <i class="ph-bold ph-check-circle text-2xl"></i>
+            <span id="toast-message" class="text-sm font-medium">¡Texto copiado con éxito!</span>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-card border-t border-slate-800/80 py-4 px-4 text-center text-xs text-slate-500 mt-8">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <span>Guía Interactiva de Recuperación de WhatsApp &copy; 2026</span>
+            <span class="text-slate-400">Especialmente diseñado para problemas de red e IP</span>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Datos de los pasos
+        const steps = [
+            {
+                id: 1,
+                title: "Entra a Contáctanos",
+                subtitle: "Desde la pantalla de error",
+                badgeText: "Paso 1",
+                render: () => `
+                    <p>Cuando te aparezca la pantalla flotante con el error al intentar registrarte o pedir el código, no la cierres directamente sin interactuar.</p>
+                    <div class="bg-wa-900/90 border border-slate-800 p-4 rounded-xl space-y-3 my-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+                                <i class="ph-bold ph-chats-teardrop text-xl"></i>
+                            </div>
+                            <p class="text-sm">Ubica en la parte inferior o en el menú de opciones (tres puntos) el botón etiquetado como <strong>"Contáctanos"</strong> o <strong>"Soporte"</strong> y haz clic sobre él.</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400">Esto te abrirá el formulario directo de soporte integrado en la aplicación.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "Escribe un mensaje técnico",
+                subtitle: "Haz que WhatsApp valide tu caso",
+                badgeText: "Paso 2",
+                render: () => `
+                    <p>Escribe una descripción técnica y clara. Esto evita que los bots automáticos descarten tu solicitud y hace que WhatsApp marque tu caso como "real".</p>
+                    
+                    <div class="bg-wa-900/90 border border-wa-accent/30 p-4 rounded-xl space-y-3 relative group my-3">
+                        <span class="text-xs text-wa-glow font-semibold block uppercase tracking-wider">Texto sugerido para copiar:</span>
+                        <div id="copy-text" class="text-slate-100 font-mono text-sm bg-slate-950 p-3 rounded-lg border border-slate-800 selection:bg-emerald-500 selection:text-black">
+"Inicio de sesión no disponible. Ya reinicié el móvil, cambié de red y reinstalé la app."
+                        </div>
+                        <button onclick="copyTechnicalText()" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-wa-accent hover:bg-wa-500 text-white px-4 py-2 rounded-lg text-xs font-semibold transition active:scale-95">
+                            <i class="ph-bold ph-copy"></i> Copiar texto al portapapeles
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-400">Al mencionar que ya reiniciaste y reinstalaste, el sistema entiende que se trata de una falla del servidor y no de un error del usuario.</p>
+                `
+            },
+            {
+                id: 3,
+                title: "Toca Enviar correo",
+                subtitle: "Registro del ticket en el servidor",
+                badgeText: "Paso 3",
+                render: () => `
+                    <p>Tras redactar el mensaje técnico, presiona el botón para enviar.</p>
+                    <div class="bg-wa-900/90 border border-slate-800 p-4 rounded-xl space-y-3 my-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0">
+                                <i class="ph-bold ph-paper-plane-tilt text-xl"></i>
+                            </div>
+                            <p class="text-sm">Se abrirá tu cliente de correo (Gmail, Mail, etc.) con los datos adjuntos del sistema. <strong>Envía el correo electrónico sin modificar los registros adjuntos.</strong></p>
+                        </div>
+                    </div>
+                    <p class="text-xs font-medium text-emerald-400"><i class="ph-bold ph-info"></i> Este paso crea de inmediato el ticket interno de soporte en los servidores centrales de WhatsApp.</p>
+                `
+            },
+            {
+                id: 4,
+                title: "Cierra WhatsApp COMPLETAMENTE",
+                subtitle: "Elimina el proceso en segundo plano",
+                badgeText: "Paso 4",
+                render: () => `
+                    <p>Es fundamental forzar el cierre de la aplicación para interrumpir la sesión actual antes de refrescar la red.</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3">
+                        <div class="bg-wa-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1">
+                            <span class="font-semibold text-white text-xs flex items-center gap-1.5">
+                                <i class="ph-bold ph-device-mobile text-wa-accent"></i> En Android
+                            </span>
+                            <p class="text-xs text-slate-400">Abre las aplicaciones recientes (desliza hacia arriba o botón multitarea) y desliza WhatsApp para cerrarla. O ve a Ajustes > Apps > WhatsApp > Forzar detención.</p>
+                        </div>
+                        <div class="bg-wa-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1">
+                            <span class="font-semibold text-white text-xs flex items-center gap-1.5">
+                                <i class="ph-bold ph-apple-logo text-wa-accent"></i> En iPhone (iOS)
+                            </span>
+                            <p class="text-xs text-slate-400">Desliza desde el borde inferior hasta el centro, mantén presionado y desliza la tarjeta de WhatsApp hacia arriba para cerrarla del todo.</p>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-red-500/10 border border-red-500/20 text-red-300 rounded-xl text-xs">
+                        <strong>¡Atención!</strong> NO la dejes minimizada ni en segundo plano.
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                title: "Cambia de red (Clave en Cuba)",
+                subtitle: "El paso que la mayoría omite",
+                badgeText: "Paso 5",
+                render: () => `
+                    <p class="text-amber-300 font-medium">Este paso es determinante. WhatsApp necesita registrar una IP totalmente diferente para aplicar el desbloqueo.</p>
+                    
+                    <div class="space-y-2.5 my-3">
+                        <div class="p-3 bg-wa-900/90 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <span class="text-xs sm:text-sm text-slate-300">Si estabas en <strong>WiFi pública (ej. ETECSA)</strong></span>
+                            <span class="px-2.5 py-1 bg-wa-accent/20 text-wa-glow text-xs font-semibold rounded-md border border-wa-accent/30 shrink-0">Pasa a datos móviles</span>
+                        </div>
+                        <div class="p-3 bg-wa-900/90 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <span class="text-xs sm:text-sm text-slate-300">Si estabas en <strong>Datos Móviles</strong></span>
+                            <span class="px-2.5 py-1 bg-wa-accent/20 text-wa-glow text-xs font-semibold rounded-md border border-wa-accent/30 shrink-0">Prueba hotspot / zona WiFi de otro móvil</span>
+                        </div>
+                        <div class="p-3 bg-wa-900/90 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <span class="text-xs sm:text-sm text-slate-300">Si estabas en <strong>WiFi privada</strong></span>
+                            <span class="px-2.5 py-1 bg-wa-accent/20 text-wa-glow text-xs font-semibold rounded-md border border-wa-accent/30 shrink-0">Reinicia tu router (espera 1 min)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                title: "Espera 10 - 20 minutos",
+                subtitle: "Procesamiento del ticket en el servidor",
+                badgeText: "Paso 6",
+                render: () => `
+                    <p>Deja transcurrir el tiempo necesario para que el sistema automatizado de WhatsApp procese tu ticket y sincronice los cambios.</p>
+                    
+                    <!-- Temporizador Integrado -->
+                    <div class="bg-gradient-to-b from-wa-900 to-slate-950 p-6 rounded-2xl border border-wa-accent/30 text-center space-y-4 my-4 glow-effect">
+                        <span class="text-xs text-slate-400 uppercase tracking-widest font-semibold">Temporizador Recomendado</span>
+                        <div id="timer-display" class="text-4xl sm:text-5xl font-mono font-bold text-wa-glow tracking-wider">
+                            15:00
+                        </div>
+                        
+                        <div class="flex justify-center items-center gap-3 pt-2">
+                            <button id="timer-start-btn" onclick="toggleTimer()" class="flex items-center gap-2 px-5 py-2 rounded-xl bg-wa-accent hover:bg-wa-500 text-white font-semibold text-xs sm:text-sm transition shadow-lg shadow-wa-500/20">
+                                <i id="timer-icon" class="ph-bold ph-play"></i> <span id="timer-btn-text">Iniciar Tiempo</span>
+                            </button>
+                            <button onclick="resetTimer()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs sm:text-sm transition border border-slate-700">
+                                <i class="ph-bold ph-arrow-counter-clockwise"></i> Reiniciar
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 text-center">No abras la aplicación de WhatsApp durante este intervalo.</p>
+                `
+            },
+            {
+                id: 7,
+                title: "Abre WhatsApp y pide el código",
+                subtitle: "Comprobación final",
+                badgeText: "Paso 7",
+                render: () => `
+                    <p>Una vez completada la espera y verificado el cambio de red:</p>
+                    
+                    <div class="bg-wa-900/90 border border-emerald-500/30 p-4 rounded-xl space-y-3 my-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                <i class="ph-bold ph-check text-xl"></i>
+                            </div>
+                            <p class="text-sm">Abre WhatsApp e ingresa nuevamente tu número de teléfono. Al presionar "Siguiente", el error habrá desaparecido y recibirás el código SMS o llamada sin inconvenientes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 bg-emerald-950/60 border border-emerald-500/40 rounded-xl text-center space-y-2">
+                        <div class="text-emerald-400 font-bold text-base flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-sparkle"></i> ¡Proceso completado!
+                        </div>
+                        <p class="text-xs text-slate-300">Si seguiste todos los pasos al pie de la letra, tu sesión se habrá liberado correctamente.</p>
+                    </div>
+                `
+            }
+        ];
+
+        // Estado Global
+        let currentStepIndex = 0;
+        let completedSteps = new Array(steps.length).fill(false);
+        
+        // Estado del Temporizador
+        let timerSeconds = 15 * 60;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPills();
+            updateStepView();
+            setupKeyboardNav();
+        });
+
+        // Renderizar pastillas de los pasos
+        function renderPills() {
+            const container = document.getElementById('step-pills-container');
+            container.innerHTML = '';
+            
+            steps.forEach((step, index) => {
+                const button = document.createElement('button');
+                button.onclick = () => goToStep(index);
+                button.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 border ${
+                    index === currentStepIndex 
+                        ? 'bg-wa-accent text-white border-wa-accent shadow-md shadow-wa-accent/20' 
+                        : completedSteps[index]
+                            ? 'bg-emerald-950/60 text-emerald-400 border-emerald-800/80'
+                            : 'bg-wa-900 text-slate-400 border-slate-800 hover:bg-slate-800 hover:text-slate-200'
+                }`;
+                
+                button.innerHTML = `
+                    ${completedSteps[index] ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
+                    <span>Paso ${step.id}</span>
+                `;
+                container.appendChild(button);
+            });
+        }
+
+        // Actualizar la vista del paso actual
+        function updateStepView() {
+            const step = steps[currentStepIndex];
+
+            // Badges & Titles
+            document.getElementById('step-number-badge').textContent = step.id;
+            document.getElementById('step-title').textContent = step.title;
+            
+            // Content HTML
+            document.getElementById('step-content').innerHTML = step.render();
+
+            // Checkbox state
+            const checkbox = document.getElementById('step-checkbox');
+            checkbox.checked = completedSteps[currentStepIndex];
+            checkbox.onclick = () => toggleStepCompletion(currentStepIndex);
+
+            // Buttons state
+            document.getElementById('btn-prev').disabled = currentStepIndex === 0;
+            const btnNext = document.getElementById('btn-next');
+            if (currentStepIndex === steps.length - 1) {
+                btnNext.innerHTML = 'Finalizar <i class="ph-bold ph-check-circle"></i>';
+            } else {
+                btnNext.innerHTML = 'Siguiente <i class="ph-bold ph-arrow-right"></i>';
+            }
+
+            renderPills();
+            updateProgressBar();
+        }
+
+        // Marcar / Desmarcar paso
+        function toggleStepCompletion(index) {
+            completedSteps[index] = !completedSteps[index];
+            renderPills();
+            updateProgressBar();
+        }
+
+        // Cambiar paso (prev / next)
+        function changeStep(direction) {
+            const newIndex = currentStepIndex + direction;
+            if (newIndex >= 0 && newIndex < steps.length) {
+                currentStepIndex = newIndex;
+                updateStepView();
+            }
+        }
+
+        // Ir a paso específico
+        function goToStep(index) {
+            currentStepIndex = index;
+            updateStepView();
+        }
+
+        // Actualizar barra de progreso
+        function updateProgressBar() {
+            const total = steps.length;
+            const completedCount = completedSteps.filter(Boolean).length;
+            const percentage = Math.round((completedCount / total) * 100);
+
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').textContent = `${completedCount} de ${total} completados (${percentage}%)`;
+        }
+
+        // Copiar texto técnico
+        function copyTechnicalText() {
+            const textToCopy = '"Inicio de sesión no disponible. Ya reinicié el móvil, cambié de red y reinstalé la app."';
+            
+            // Fallback copy strategy
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast("¡Texto técnico copiado al portapapeles!");
+            } catch (err) {
+                showToast("Error al copiar el texto");
+            } finally {
+                document.body.removeChild(tempTextArea);
+            }
+        }
+
+        // Toast Notificación
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = msg;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Temporizador Lógica
+        function toggleTimer() {
+            if (isTimerRunning) {
+                pauseTimer();
+            } else {
+                startTimer();
+            }
+        }
+
+        function startTimer() {
+            if (isTimerRunning) return;
+            isTimerRunning = true;
+            
+            document.getElementById('timer-btn-text').textContent = "Pausar";
+            document.getElementById('timer-icon').className = "ph-bold ph-pause";
+
+            timerInterval = setInterval(() => {
+                if (timerSeconds > 0) {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    pauseTimer();
+                    showToast("¡Tiempo finalizado! Puedes solicitar el código.");
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('timer-btn-text').textContent = "Reanudar";
+            document.getElementById('timer-icon').className = "ph-bold ph-play";
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timerSeconds = 15 * 60;
+            updateTimerDisplay();
+            document.getElementById('timer-btn-text').textContent = "Iniciar Tiempo";
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timerSeconds / 60);
+            const seconds = timerSeconds % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            const timerElem = document.getElementById('timer-display');
+            if (timerElem) {
+                timerElem.textContent = display;
+            }
+        }
+
+        // Navegación con teclado
+        function setupKeyboardNav() {
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    changeStep(1);
+                } else if (e.key === 'ArrowLeft') {
+                    changeStep(-1);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+```
